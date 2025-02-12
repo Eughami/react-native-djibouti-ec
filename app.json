@@ -27,7 +27,7 @@
     },
     "android": {
       "package": "com.eughami.djiboutiec",
-      "versionCode": 4,
+      "versionCode": 7,
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
@@ -49,8 +49,8 @@
         "expo-build-properties",
         {
           "android": {
-            "compileSdkVersion": 31,
-            "targetSdkVersion": 31,
+            "compileSdkVersion": 34,
+            "targetSdkVersion": 34,
             "enableProguardInReleaseBuilds": true
           }
         }
