@@ -30,7 +30,8 @@ SplashScreen.preventAutoHideAsync()
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
     shouldPlaySound: true,
     shouldSetBadge: false,
   }),
@@ -146,8 +147,8 @@ export default function App() {
     // AsyncStorage.getAllKeys().then((keys) => AsyncStorage.multiRemove(keys))
     fetchConfigs()
     return () => {
-      Notifications.removeNotificationSubscription(notificationListener.current)
-      Notifications.removeNotificationSubscription(responseListener.current)
+      notificationListener.current?.remove()
+      responseListener.current?.remove()
     }
   }, [])
 

@@ -15,7 +15,7 @@ import {
   Text,
   View,
 } from 'react-native'
-import Carousel from 'react-native-reanimated-carousel'
+import { Carousel } from 'react-native-reanimated-carousel'
 import { useQuery } from 'react-query'
 import { Ionicons } from '@expo/vector-icons'
 import { adview } from '@services/log'
@@ -80,16 +80,17 @@ function Ad() {
         ) : (
           <Carousel
             ref={carouselRef}
-            width={width - 20}
-            height={height * 0.5}
             data={ad.attachment}
-            enabled={ad?.attachment?.length > 1}
-            scrollAnimationDuration={800}
+            loop
+            scrollEnabled={ad?.attachment?.length > 1}
+            animation={{ type: 'timing', duration: 800 }}
             style={{
+              width: width - 20,
+              height: height * 0.5,
               borderWidth: 1,
               borderColor: colors.border,
             }}
-            onScrollEnd={(i) => setIndex(i)}
+            onSnapToItem={(i) => setIndex(i)}
             renderItem={({ index }) => (
               <View
                 style={{

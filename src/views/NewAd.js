@@ -146,7 +146,7 @@ function NewAd() {
   const pickImage = async () => {
     try {
       let result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+        mediaTypes: ['images'],
         // allowsEditing: true,
         // aspect: [4, 3],
         quality: 0.4,
@@ -177,7 +177,7 @@ function NewAd() {
   const pickVideo = async () => {
     try {
       let result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Videos,
+        mediaTypes: ['videos'],
       })
 
       if (result.canceled) return
