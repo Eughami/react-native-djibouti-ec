@@ -84,7 +84,7 @@ export const deepLinkingCategories = () => {
       path: 'Home.Ad/:id',
     },
   }
-  for (k of Object.keys(CategoryEnum)) {
+  for (const k of Object.keys(CategoryEnum)) {
     const c = `${ROUTES.HOME_CATEGORY}.${k}`
     obj[c] = { path: `${c}/:category` }
   }
